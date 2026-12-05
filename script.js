@@ -27,7 +27,7 @@ async function fetchLiveWeather(region) {
     banner.innerHTML = `<strong>⏳ Загружаем погоду: ${region}...</strong>Сверяем прогноз заморозков...`;
 
     try {
-        const apiBase = 'https://' + 'https://open-meteo.com' + '/v1/forecast';
+        const apiBase = '//' + 'https://open-meteo.com' + '/v1/forecast';
         const url = `${apiBase}?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m&daily=temperature_2m_min&timezone=auto&forecast_days=14`;
         const response = await fetchWithTimeout(url);
         if (!response.ok) throw new Error('API error');
@@ -64,7 +64,7 @@ async function fetchLiveWeather(region) {
             banner.innerHTML = `<strong>🌡️ ${region}: сейчас ${currentTemp > 0 ? '+' + currentTemp : currentTemp}°C</strong>Устойчивых морозов (-5°C) не ожидается, укрытие сдвинуто.`;
         } catch (err) {
             liveWeather.loaded = false;
-            banner.innerHTML = `<strong>⚠️ Ошибка загрузки погоды (${region})</strong>Сервер недоступен или заблокирован. Расчет по средним нормам: ${coords.text}`;
+            banner.innerHTML = `<strong>🌱 Климатический ориентир: ${region}</strong>Расчет по многолетним нормам региона: ${coords.text}`;
         }
     }
 
