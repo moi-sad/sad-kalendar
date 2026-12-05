@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умный Календарь Садовода</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <header class="header">
+        <h1>🌱 Мой Сад</h1>
+                <select class="region-select" id="regionSelect" onchange="updateRegion()">
+            <option value="Подмосковье">📍 Подмосковье</option>
+            <option value="Ленинградская обл.">📍 Ленобласть</option>
+            <option value="Калининградская обл.">📍 Калининградская обл.</option>
+            <option value="Краснодарский край">📍 Краснодар</option>
+            <option value="Сибирь">📍 Сибирь</option>
+        </select>
+
+    </header>
+
+    <!-- Переключатель вкладок -->
+    <nav class="tabs-nav">
+        <button class="tab-btn active" id="tabCatalogBtn" onclick="switchTab('catalog')">🌱 Разделы</button>
+        <button class="tab-btn" id="tabCalendarBtn" onclick="switchTab('calendar')">📅 Календарь</button>
+    </nav>
+
+    <!-- ЭКРАН 1: Разделы культур -->
+    <div id="catalogView">
+        <div class="season-banner" id="seasonBanner">
+            <strong>Ориентир сезона: Подмосковье</strong>
+            Возвратные заморозки уходят ~15 мая. Луна учитывается при расчете.
+        </div>
+
+        <div class="section-title">Выберите раздел культуры</div>
+
+        <main class="categories-grid">
+            <div class="card rose-special" onclick="openCategory('roses', 'Розы')">
+                <div class="icon">🌹</div>
+                <div>
+                    <div class="title">Розы</div>
+                    <div class="subtitle">Укрытие, обрезка, фазы</div>
+                </div>
+            </div>
+
+            <div class="card berry-special" onclick="openCategory('berries', 'Ягоды')">
+                <div class="icon">🍓</div>
+                <div>
+                    <div class="title">Ягоды</div>
+                    <div class="subtitle">Клубника, земляника</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCategory('fruit_trees', 'Плодовые деревья')">
+                <div class="icon">🌳</div>
+                <div>
+                    <div class="title">Плодовые деревья</div>
+                    <div class="subtitle">Яблоня, груша, вишня, слива</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCategory('berry_bushes', 'Плодовые кустарники')">
+                <div class="icon">🍇</div>
+                <div>
+                    <div class="title">Плодовые кустарники</div>
+                    <div class="subtitle">Голубика, малина, смородина</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCategory('deco_trees', 'Декоративные деревья')">
+                <div class="icon">🌲</div>
+                <div>
+                    <div class="title">Декоративные деревья</div>
+                    <div class="subtitle">Туя, ель, клен, ива</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCategory('deco_bushes', 'Декоративные кустарники')">
+                <div class="icon">🌿</div>
+                <div>
+                    <div class="title">Декоративные кустарники</div>
+                    <div class="subtitle">Гортензия, сирень, спирея</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCategory('perennials', 'Многолетники')">
+                <div class="icon">🌸</div>
+                <div>
+                    <div class="title">Многолетники</div>
+                    <div class="subtitle">Пионы, хосты, лилейники</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCategory('annuals', 'Однолетники')">
+                <div class="icon">🌼</div>
+                <div>
+                    <div class="title">Однолетники</div>
+                    <div class="subtitle">Петуния, бархатцы, астры</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCategory('vegetables', 'Овощи')">
+                <div class="icon">🍅</div>
+                <div>
+                    <div class="title">Овощи</div>
+                    <div class="subtitle">Томаты, перцы, огурцы</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCategory('greens', 'Зелень')">
+                <div class="icon">🥬</div>
+                <div>
+                    <div class="title">Зелень</div>
+                    <div class="subtitle">Укроп, салат, базилик</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ЭКРАН 2: Интерактивный календарь -->
+    <div id="calendarView" style="display: none;">
+        <div class="cal-controls">
+            <div class="cal-month-nav">
+                <button onclick="changeMonth(-1)">◀</button>
+                <span id="calMonthLabel">Ноябрь 2026</span>
+                <button onclick="changeMonth(1)">▶</button>
+            </div>
+            <label class="my-garden-filter">
+                <input type="checkbox" id="onlyMyGarden" onchange="renderCalendar()">
+                Только мой сад
+            </label>
+        </div>
+
+        <div class="cal-weekdays">
+            <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+
+        <!-- Подсказка по выбранной дате -->
+        <div class="cal-day-details" id="calDayDetails">
+            <div class="modal-hint">👆 Нажмите на подсвеченную дату в календаре, чтобы увидеть список работ.</div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+        <h2 id="modalTitle">Раздел</h2>
+        <div id="calculatorArea"></div>
+        <button class="close-btn" onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script src="data_deco.js"></script>
+<script src="data_deco_trees.js"></script>
+<script src="data_perennials.js"></script>
+<script src="data_annuals.js"></script>
+<script src="data_vegetables.js"></script>
+<script src="data_greens.js"></script>
+<script src="script.js"></script>
+<script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+<script>
+    // Автоматически превращаем все эмодзи на странице в четкие цветные иконки
+    const observer = new MutationObserver(() => twemoji.parse(document.body));
+    observer.observe(document.body, { childList: true, subtree: true });
+    twemoji.parse(document.body);
+</script>
+<script src="script.js"></script>
+<script src="https://cloudflare.com" crossorigin="anonymous"></script>
+<script>
+    function refreshIcons() {
+        if (window.twemoji) {
+            twemoji.parse(document.body, {
+                folder: 'svg',
+                ext: '.svg',
+                base: 'https://cloudflare.com'
+            });
+        }
+    }
+
+    let twemojiTimer = null;
+    const iconObserver = new MutationObserver(() => {
+        clearTimeout(twemojiTimer);
+        twemojiTimer = setTimeout(refreshIcons, 50);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        refreshIcons();
+        iconObserver.observe(document.body, { childList: true, subtree: true });
+    });
+</script>
+</body>
+</html>
+

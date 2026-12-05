@@ -1,0 +1,519 @@
+:root {
+    --bg-color: #F4F7F4;
+    --card-bg: #FFFFFF;
+    --text-main: #1E2923;
+    --text-muted: #64746B;
+    --accent-green: #2E7D32;
+    --accent-rose: #C2185B;
+    --accent-berry: #D32F2F;
+    --rose-bg: linear-gradient(135deg, #FFF0F5 0%, #FFE4EC 100%);
+    --berry-bg: linear-gradient(135deg, #FFF5F5 0%, #FFEBEE 100%);
+    --shadow: 0 4px 16px rgba(30, 41, 35, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+    background-color: #E2E8E4;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    padding: 20px 16px 40px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 20px;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.region-select {
+    background: var(--card-bg);
+    border: 1px solid #D5E0D8;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--accent-green);
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.season-banner {
+    background: var(--accent-green);
+    color: white;
+    padding: 14px 16px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 6px 16px rgba(46, 125, 50, 0.2);
+}
+
+.season-banner strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 14px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 112px;
+    border: 1px solid transparent;
+}
+
+.card:active {
+    transform: scale(0.97);
+}
+
+.card:hover {
+    border-color: #C8E6C9;
+}
+
+/* Специальные карточки в первой линии */
+.card.rose-special {
+    background: var(--rose-bg);
+    border: 1px solid #F8BBD0;
+}
+
+.card.rose-special .title {
+    color: var(--accent-rose);
+}
+
+.card.rose-special .subtitle {
+    color: #880E4F;
+}
+
+.card.berry-special {
+    background: var(--berry-bg);
+    border: 1px solid #FFCDD2;
+}
+
+.card.berry-special .title {
+    color: var(--accent-berry);
+}
+
+.card.berry-special .subtitle {
+    color: #B71C1C;
+}
+
+.icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 100;
+}
+
+.modal-sheet {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 24px 24px 0 0;
+    padding: 24px 20px 36px;
+    animation: slideUp 0.25s ease;
+}
+
+.modal-sheet h2 {
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.modal-hint {
+    margin-top: 16px;
+    padding: 12px;
+    background: var(--bg-color);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--accent-green);
+    line-height: 1.4;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.close-btn {
+    background: #F0F4F1;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.crop-selector {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #C8E6C9;
+    background-color: #F9FBF9;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 12px 0 16px;
+    outline: none;
+}
+
+.task-list {
+    max-height: 50vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    background: var(--bg-color);
+    padding: 12px 14px;
+    border-radius: 14px;
+    border-left: 4px solid var(--accent-green);
+}
+
+.task-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-green);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.task-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 3px;
+}
+
+.task-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+/* Навигация вкладок */
+.tabs-nav {
+    display: flex;
+    background: #E4ECE6;
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+    background: var(--card-bg);
+    color: var(--accent-green);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Кнопка добавления в Мой сад */
+.fav-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #C8E6C9;
+    background: #F4F7F4;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 14px;
+}
+
+.fav-btn.saved {
+    background: #FFF8E1;
+    border-color: #FFD54F;
+    color: #F57F17;
+}
+
+/* Управление календарем */
+.cal-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    background: var(--card-bg);
+    padding: 10px 14px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.cal-month-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-main);
+}
+
+.cal-month-nav button {
+    background: var(--bg-color);
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--accent-green);
+    font-weight: bold;
+}
+
+.my-garden-filter {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* Сетка дней календаря */
+.cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    background: var(--card-bg);
+    padding: 12px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+}
+
+.cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    position: relative;
+}
+
+.cal-day.empty {
+    cursor: default;
+}
+
+.cal-day.today {
+    border: 2px solid #1976D2;
+}
+
+/* Красная подсветка важных дат */
+.cal-day.has-urgent {
+    background: #FFEBEE;
+    color: #C62828;
+    font-weight: 700;
+}
+
+.cal-day.has-urgent::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: #D32F2F;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 4px;
+}
+
+.cal-day.selected {
+    outline: 2px solid var(--text-main);
+}
+img.emoji { height: 1em; width: 1em; margin: 0 .1em; vertical-align: -0.1em; }
+/* Горизонтальная лента кнопок-тегов вместо select */
+.crop-tags-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    margin: 8px 0 10px;
+    scrollbar-width: none; /* Скрываем полосу прокрутки в Firefox */
+}
+
+.crop-tags-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 0 12px;
+    margin: 8px 0 10px;
+}
+
+.crop-tag {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 20px;
+    border: 1px solid #D5E0D8;
+    background: #F9FBF9;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.crop-tag.active {
+    background: var(--accent-green);
+    color: #FFFFFF;
+    border-color: var(--accent-green);
+    box-shadow: 0 3px 10px rgba(46, 125, 50, 0.25);
+}
+
+/* Размер цветных иконок Twemoji и нарисованной свеклы */
+img.emoji, .custom-icon {
+    height: 1.15em;
+    width: 1.15em;
+    vertical-align: -0.18em;
+    display: inline-block;
+}
+/* Компактный выпадающий список с поддержкой иконок */
+.custom-select-wrapper {
+    position: relative;
+    margin: 10px 0 12px;
+    user-select: none;
+}
+
+.custom-select-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #C8E6C9;
+    background-color: #F9FBF9;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.custom-select-options {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border: 1px solid #D5E0D8;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 200;
+}
+
+.custom-select-options.open {
+    display: block;
+}
+
+.custom-option {
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    border-bottom: 1px solid #F0F4F1;
+}
+
+.custom-option:last-child {
+    border-bottom: none;
+}
+
+.custom-option:hover, .custom-option.selected {
+    background-color: #E8F5E9;
+    color: var(--accent-green);
+    font-weight: 600;
+}
