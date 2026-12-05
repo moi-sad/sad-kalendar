@@ -8,7 +8,7 @@ let selectedDateKey = null;
 let myGarden = JSON.parse(localStorage.getItem('myGardenCrops')) || ['hybrid_tea', 'blueberry', 'strawberry_regular'];
 let liveWeather = { currentTemp: null, min16Days: null, frostDate: null, loaded: false };
 
-async function fetchWithTimeout(url, ms = 4000) {
+async function fetchWithTimeout(url, ms = 8000) {
     const controller = new AbortController();
     const id = setTimeout(() => controller.abort(), ms);
     try {
